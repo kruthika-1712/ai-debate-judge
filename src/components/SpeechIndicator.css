@@ -1,0 +1,63 @@
+.speech-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius);
+  min-height: 120px;
+  justify-content: center;
+}
+
+.bars-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 80px;
+  width: 100%;
+}
+
+.bar {
+  width: 8px;
+  background: linear-gradient(
+    180deg,
+    var(--coral) 0%,
+    var(--pink) 50%,
+    var(--medium-purple) 100%
+  );
+  border-radius: 4px;
+  transition: height 0.1s ease;
+  min-height: 8px;
+  box-shadow: 0 0 8px rgba(237, 34, 125, 0.3);
+}
+
+.speech-indicator.active .bar {
+  animation: barPulse 0.3s ease-in-out;
+}
+
+@keyframes barPulse {
+  0% {
+    transform: scaleY(0.8);
+  }
+  50% {
+    transform: scaleY(1.1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.indicator-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.speech-indicator.active .indicator-label {
+  color: var(--pink);
+}
